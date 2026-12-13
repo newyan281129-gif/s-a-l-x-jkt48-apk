@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ular Tangga Ekstrem • All Member JKT48</title>
+      <script src="https://cdn.tailwindcss.com">
+      </script>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+        --bg-gradient: radial-gradient(circle at top, #4c0519 0%, #09090b 65%);
+        --board-border: rgba(251, 113, 133, 0.78);
+        --board-glow: rgba(225, 29, 72, 0.5);
+        --cell-alt: rgba(136, 19, 55, 0.45);
+        }
+        body[data-theme="cyan"] {
+        --bg-gradient: radial-gradient(circle at top, #083344 0%, #09090b 65%);
+        --board-border: rgba(34, 211, 238, 0.78);
+        --board-glow: rgba(6, 182, 212, 0.48);
+        --cell-alt: rgba(22, 78, 99, 0.48);
+        }
+        body[data-theme="emerald"] {
+        --bg-gradient: radial-gradient(circle at top, #064e3b 0%, #09090b 65%);
+        --board-border: rgba(52, 211, 153, 0.78);
+        --board-glow: rgba(16, 185, 129, 0.48);
+        --cell-alt: rgba(6, 95, 70, 0.48);
+        }
+        body[data-theme="gold"] {
+        --bg-gradient: radial-gradient(circle at top, #451a03 0%, #09090b 65%);
+        --board-border: rgba(251, 191, 36, 0.82);
+        --board-glow: rgba(245, 158, 11, 0.5);
+        --cell-alt: rgba(120, 53, 15, 0.48);
+        }
+        html, body {
+        font-family: 'Inter', sans-serif;
+        background: var(--bg-gradient);
+        color: #ffffff;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100vw;
+        height: 100dvh;
+        min-height: 100dvh;
+        overflow: hidden;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        transition: background 0.35s ease;
+        }
+        #album-bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        }
+        #album-bg-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(1.04);
+        filter: blur(2px) brightness(0.75);
+        transition: opacity 0.45s ease;
+        }
+        @keyframes neonGlassPulse {
+        0%, 100% {
+        border-color: rgba(251, 113, 133, 0.55);
+        box-shadow: 0 0 18px rgba(244, 63, 94, 0.25), inset 0 0 12px rgba(255, 255, 255, 0.08);
+        }
+        50% {
+        border-color: rgba(56, 189, 248, 0.65);
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.28), inset 0 0 14px rgba(255, 255, 255, 0.12);
+        }
+        }
+        .glass-panel {
+        background: rgba(10, 15, 28, 0.34);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(251, 113, 133, 0.48);
+        animation: neonGlassPulse 5s ease-in-out infinite;
+        }
+        .neon-pill-btn {
+        background: rgba(15, 23, 42, 0.42);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 0 10px rgba(244, 63, 94, 0.22);
+        transition: all 0.2s ease;
+        }
+        .neon-pill-btn:hover {
+        border-color: rgba(56, 189, 248, 0.75);
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+        }
+        .board-wrapper {
+        position: relative;
+        width: min(92vw, calc(100dvh - 146px), 600px);
+        height: min(92vw, calc(100dvh - 146px), 600px);
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid var(--board-border);
+        box-shadow: 0 0 32px var(--board-glow), inset 0 0 18px rgba(0, 0, 0, 0.45);
+        background: rgba(15, 23, 42, 0.32);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        }
+        /* Mode Layar Miring (Landscape / Rotasi) */
+        @media (orientation: landscape) {
+        #game-screen {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 6px 12px !important;
+        gap: 10px !important;
+        }
+        #game-screen .board-wrapper {
+        width: min(88dvh, 52vw, 540px);
+        height: min(88dvh, 52vw, 540px);
+        }
+        .landscape-side-col {
+        width: 24vw;
+        max-width: 240px;
+        height: 94dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+        }
+        }
+        body.force-landscape-mode #game-screen {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg);
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 6px 10px !important;
+        gap: 8px !important;
+        z-index: 30;
+        }
+        body.force-landscape-mode #game-screen .board-wrapper {
+        width: min(86vw, 50dvh, 500px);
+        height: min(86vw, 50dvh, 500px);
+        }
+        body.force-landscape-mode .landscape-side-col {
+        width: 24dvh;
+        max-width: 230px;
+        height: 94vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+        }
+        .board-grid {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(10, 1fr);
+        width: 100%;
+        height: 100%;
+        }
+        .board-cell {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        }
+        .cell-num {
+        position: absolute;
+        top: 2px;
+        left: 3px;
+        font-size: clamp(7px, 1.7vw, 10px);
+        font-weight: 800;
+        opacity: 0.72;
+        line-height: 1;
+        }
+        .cell-icon {
+        font-size: clamp(11px, 2.5vw, 17px);
+        opacity: 0.9;
+        margin-top: 4px;
+        }
+        #board-overlay-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+        }
+        #tokens-layer {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 20;
+        }
+        .player-token {
+        position: absolute;
+        width: 8.8%;
+        height: 8.8%;
+        border-radius: 9999px;
+        overflow: hidden;
+        transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.9), inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+        background: #09090b;
+        }
+        .player-token img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        }
+        .player-token.active-turn {
+        transform: scale(1.22);
+        z-index: 30;
+        animation: tokenPulse 1s infinite alternate;
+        }
+        @keyframes tokenPulse {
+        from { box-shadow: 0 0 8px rgba(255, 255, 255, 0.75); }
+        to { box-shadow: 0 0 20px rgba(251, 113, 133, 1); }
+        }
+        @keyframes diceRollAnim {
+        0% { transform: rotate(0deg) scale(1); }
+        25% { transform: rotate(-18deg) scale(1.15); }
+        50% { transform: rotate(18deg) scale(0.95); }
+        75% { transform: rotate(-12deg) scale(1.12); }
+        100% { transform: rotate(0deg) scale(1); }
+        }
+        .dice-rolling {
+        animation: diceRollAnim 0.42s ease-in-out infinite;
+        }
+        @keyframes extremeShake {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        15% { transform: translate(-7px, 4px) rotate(-1deg); }
+        30% { transform: translate(7px, -4px) rotate(1deg); }
+        45% { transform: translate(-6px, -3px) rotate(-0.8deg); }
+        60% { transform: translate(6px, 3px) rotate(0.8deg); }
+        75% { transform: translate(-4px, 2px) rotate(-0.4deg); }
+        }
+        .shake-extreme {
+        animation: extremeShake 0.48s ease-in-out;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .member-swipe-rail {
+        display: flex;
+        gap: 6px;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 2px;
+        }
+        .member-swipe-slide {
+        flex: 0 0 56px;
+        height: 74px;
+        scroll-snap-align: center;
+        border-radius: 12px;
+        overflow: hidden;
+        position: relative;
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        background: rgba(24, 24, 27, 0.55);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .member-swipe-slide.is-picked {
+        border-color: #fb7185;
+        box-shadow: 0 0 14px rgba(244, 63, 94, 0.75);
+        transform: scale(1.04);
+        }
+      </style>
+    </head>
+    <body class="p-1.5 sm:p-2.5 min-h-[100dvh] h-[100dvh] w-full flex flex-col items-center justify-between overflow-x-hidden">
+      <!-- Background Foto Album Lagu yang Sedang Diputar -->
+      <div id="album-bg-layer" class="hidden">
+        <img id="album-bg-img" src="" alt="Album Background">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/50">
+        </div>
+      </div>
+      <!-- Notifikasi Event Ekstrem / Info Melayang -->
+      <div id="event-banner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl px-4 py-3 text-center font-extrabold text-xs sm:text-sm shadow-2xl border-2 transition-all duration-300">
+      </div>
+      <!-- Modal Pilih All Member JKT48 (58 Foto) / Upload Foto -->
+      <div id="member-picker-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="closeMemberPicker()">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl p-4 sm:p-5 space-y-3 max-h-[88dvh] flex flex-col" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between border-b border-white/15 pb-2.5 shrink-0">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-users text-rose-400">
+                </i>
+                <span>Pilih Foto Member JKT48 (58 Foto)</span>
+                </h3>
+                <p class="text-[10px] text-white/70">Klik foto member atau unggah foto sendiri untuk <span id="picker-target-label" class="text-cyan-300 font-bold">Pemain 1</span>
+                </p>
+              </div>
+              <button type="button" onclick="closeMemberPicker()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs shrink-0">
+                <i class="fa-solid fa-xmark">
+                </i>
+              </button>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-xs">
+                </i>
+                <input type="text" id="picker-search-input" oninput="renderMemberPickerGrid()" placeholder="Cari nomor member (1 - 58)..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/45 border border-white/20 text-xs text-white placeholder-white/50 focus:outline-none focus:border-rose-400">
+              </div>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs text-center transition flex items-center justify-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-upload">
+                </i>
+                <span>Upload Foto</span>
+                  <input type="file" accept="image/*" onchange="uploadCustomMemberPhoto(event)" class="hidden">
+                </label>
+              </div>
+              <div id="picker-member-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5 overflow-y-auto pr-1 flex-1">
+              </div>
+            </div>
+          </div>
+          <!-- Modal Pemenang Pertarungan -->
+          <div id="winner-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="glass-panel w-full max-w-sm rounded-3xl p-5 text-center space-y-4 border-2 border-amber-400/60">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-widest">
+                🏆 JUARA PETAK 100 🏆
+              </span>
+              <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-amber-400 shadow-xl bg-zinc-900">
+                <img id="winner-img" src="" alt="Pemenang" class="w-full h-full object-cover object-top">
+              </div>
+              <div>
+                <p class="text-xs text-white/70">Pemenang Ular Tangga Ekstrem:</p>
+                  <h2 id="winner-name" class="text-xl font-black text-amber-300 mt-0.5">Member #1</h2>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="restartSamePlayers()" class="py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-extrabold text-xs shadow-lg transition">
+                      <i class="fa-solid fa-rotate-right mr-1">
+                      </i>Main Lagi
+                    </button>
+                    <button type="button" onclick="backToSetupFromWinner()" class="py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs border border-white/20 transition">
+                      Ganti Pemain
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Modal Cari & Putar Musik Online -->
+              <div id="music-finder-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="closeMusicModal()">
+                <div class="glass-panel w-full max-w-md rounded-3xl p-4 space-y-3 max-h-[86dvh] flex flex-col" onclick="event.stopPropagation()">
+                  <div class="flex items-center justify-between border-b border-white/15 pb-2.5 shrink-0">
+                    <div>
+                      <h3 class="text-sm sm:text-base font-black text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-music text-rose-400">
+                        </i>
+                        <span>Cari Musik Online</span>
+                        </h3>
+                        <p class="text-[10px] text-white/70 truncate">Cover album otomatis jadi background arena</p>
+                        </div>
+                        <button type="button" onclick="closeMusicModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs">
+                          <i class="fa-solid fa-xmark">
+                          </i>
+                        </button>
+                      </div>
+                      <form onsubmit="handleSearchMusicSubmit(event)" class="flex gap-1.5 shrink-0">
+                        <div class="relative flex-1">
+                          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-white/50 text-xs">
+                          </i>
+                          <input type="text" id="music-search-input" placeholder="Cari lagu JKT48 / penyanyi..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-black/50 border border-white/20 text-xs text-white placeholder-white/45 focus:outline-none focus:border-rose-400">
+                        </div>
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs transition shrink-0">
+                          Cari
+                        </button>
+                      </form>
+                      <div class="bg-black/45 border border-white/15 rounded-2xl p-2.5 flex items-center justify-between gap-2 shrink-0">
+                        <img id="music-now-cover" src="https://cdn.imagetourls.com/uploads/tyImg/FIGDa3dD.jpg" alt="Album Cover" class="w-10 h-10 rounded-xl object-cover border border-white/20 shrink-0 bg-zinc-900">
+                        <div class="min-w-0 flex-1">
+                          <p id="music-now-title" class="text-xs font-extrabold text-white truncate">Belum ada lagu diputar</p>
+                            <p id="music-now-artist" class="text-[10px] text-cyan-300 truncate">Pilih lagu dari daftar di bawah</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                              <button type="button" onclick="toggleGameMusicPlay()" class="w-9 h-9 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-xs shadow">
+                                <i id="music-play-icon" class="fa-solid fa-play">
+                                </i>
+                              </button>
+                              <button type="button" onclick="playNextGameTrack()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-forward-step">
+                                </i>
+                              </button>
+                            </div>
+                          </div>
+                          <div id="music-track-results" class="space-y-1.5 overflow-y-auto flex-1 pr-1">
+                          </div>
+                        </div>
+                      </div>
+                      <audio id="game-bg-audio" preload="none" onended="playNextGameTrack()">
+                      </audio>
+                      <!-- =================================================================== -->
+                      <!-- LAYAR 0: FRAME AWAL / WELCOME SCREEN                                -->
+                      <!-- =================================================================== -->
+                      <div id="welcome-screen" class="fixed inset-0 z-40 w-full h-[100dvh] flex flex-col justify-between p-4 sm:p-6 bg-rose-950 overflow-hidden">
+                        <video id="welcome-bg-video" src="https://files.catbox.moe/nt5xz1.mp4" poster="https://cdn.imagetourls.com/uploads/tyImg/FIGDa3dD.jpg" autoplay loop muted playsinline class="fixed inset-0 w-full h-full object-cover object-center pointer-events-none">
+                        </video>
+                        <div class="fixed inset-0 bg-gradient-to-t from-black/90 via-rose-950/50 to-black/55 pointer-events-none">
+                        </div>
+                        <div class="relative z-10 flex items-center justify-between gap-2">
+                          <span class="neon-pill-btn px-3 py-1 rounded-full text-[10px] font-black tracking-wider text-rose-200 uppercase">
+                            JKT48 EDITION
+                          </span>
+                          <label class="cursor-pointer neon-pill-btn px-3 py-1 rounded-full text-[10px] font-extrabold text-cyan-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-film">
+                            </i>
+                            <span>Ganti Video Frame</span>
+                              <input type="file" accept="video/*,image/*" onchange="changeWelcomeMedia(event)" class="hidden">
+                            </label>
+                          </div>
+                          <div class="relative z-10 max-w-sm w-full mx-auto my-auto glass-panel rounded-3xl p-4 sm:p-5 text-center space-y-3">
+                            <div class="space-y-1">
+                              <h1 class="text-base sm:text-xl font-black tracking-tight text-white leading-snug">
+                                SELAMAT DATANG DI GAME <span class="text-rose-400">ULAR TANGGA X JKT48</span>
+                              </h1>
+                              <p class="text-[11px] font-bold text-cyan-300 tracking-widest">(by:kyn)</p>
+                              </div>
+                              <div class="bg-black/40 border border-white/15 rounded-2xl p-3">
+                                <p class="text-xs text-white/90 leading-relaxed">
+                                  maaf yah game ini masih dalam pengetesan dan belom 100% terbentuk jadi harap maklumi yah teman-teman
+                                </p>
+                              </div>
+                              <button type="button" onclick="enterSetupFromWelcome()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 active:scale-95 text-white font-black text-xs sm:text-sm tracking-wider shadow-lg border border-white/30 transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-gamepad">
+                                </i>
+                                <span>MASUK KE GAME</span>
+                                </button>
+                              </div>
+                              <div class="relative z-10 text-center">
+                                <p class="text-[10px] font-bold text-white/60 tracking-widest uppercase">58 All Member JKT48 • Neon Glass</p>
+                                </div>
+                              </div>
+                              <!-- =================================================================== -->
+                              <!-- LAYAR 1: SETUP PEMAIN, PILIH ALL MEMBER & MABAR ONLINE (NEON COMPACT) -->
+                              <!-- =================================================================== -->
+                              <div id="setup-screen" class="relative z-10 hidden w-full max-w-sm h-[100dvh] flex-col justify-between py-1.5 px-1 overflow-y-auto no-scrollbar">
+                                <div class="glass-panel rounded-3xl p-3 space-y-2 my-auto">
+                                  <!-- Bar Atas Ringkas -->
+                                  <div class="flex items-center justify-between gap-1.5">
+                                    <div class="min-w-0">
+                                      <h1 class="text-sm sm:text-base font-black tracking-tight text-white truncate">
+                                        ULAR TANGGA <span class="text-rose-400">JKT48</span>
+                                      </h1>
+                                      <p class="text-[9px] text-cyan-200/80 font-bold">58 Member • Neon Glass Arena</p>
+                                      </div>
+                                      <div class="flex items-center gap-1 shrink-0">
+                                        <button type="button" onclick="cycleArenaTheme()" id="setup-theme-btn" class="neon-pill-btn px-2 py-1 rounded-lg text-[9px] font-extrabold text-cyan-300">
+                                          Tema: Rose
+                                        </button>
+                                        <button type="button" onclick="openMusicModal()" title="Cari Musik Online" class="neon-pill-btn w-7 h-7 rounded-lg text-rose-300 flex items-center justify-center text-[11px]">
+                                          <i class="fa-solid fa-music">
+                                          </i>
+                                        </button>
+                                      </div>
+                                    </div>
+                                    <!-- Baris Gabungan: Mode Main + Jumlah Pemain (Compact) -->
+                                    <div class="grid grid-cols-5 gap-1 bg-black/25 p-1 rounded-xl border border-white/15">
+                                      <button type="button" onclick="setPlayMode('local')" id="mode-local-btn" class="col-span-2 py-1 px-1.5 rounded-lg bg-rose-600/90 text-white font-extrabold text-[10px] shadow transition truncate">
+                                        Lokal/Bot
+                                      </button>
+                                      <button type="button" onclick="setPlayMode('online')" id="mode-online-btn" class="col-span-3 py-1 px-1.5 rounded-lg text-white/75 hover:text-white font-bold text-[10px] transition truncate">
+                                        <i class="fa-brands fa-whatsapp mr-1 text-emerald-400">
+                                        </i>Mabar Online
+                                      </button>
+                                    </div>
+                                    <!-- Panel Mabar Online Compact -->
+                                    <div id="online-room-panel" class="hidden bg-emerald-950/35 backdrop-blur-md border border-emerald-400/40 rounded-xl p-2 space-y-1.5">
+                                      <div class="flex items-center justify-between gap-1.5">
+                                        <div class="flex items-center gap-1.5">
+                                          <span class="text-[9px] font-bold text-emerald-300 uppercase">Room:</span>
+                                            <span id="room-code-display" class="text-xs font-black tracking-widest text-white">JKT48</span>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                              <button type="button" onclick="copyInviteLink()" class="neon-pill-btn px-2 py-0.5 rounded-lg text-white text-[9px] font-extrabold">
+                                                <i class="fa-solid fa-link mr-0.5">
+                                                </i>Link
+                                              </button>
+                                              <button type="button" onclick="shareInviteWhatsApp()" class="px-2 py-0.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white text-[9px] font-extrabold">
+                                                <i class="fa-brands fa-whatsapp mr-0.5">
+                                                </i>WA
+                                              </button>
+                                            </div>
+                                          </div>
+                                          <div class="flex gap-1">
+                                            <input type="text" id="join-room-input" maxlength="8" placeholder="Kode room..." class="w-0 flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/40 border border-white/20 text-[10px] font-extrabold uppercase text-white placeholder-white/40 focus:outline-none focus:border-emerald-400">
+                                            <button type="button" onclick="joinRoomByCode()" class="px-2.5 py-1 rounded-lg bg-cyan-600/90 hover:bg-cyan-500 text-white text-[10px] font-extrabold shrink-0">
+                                              Gabung
+                                            </button>
+                                          </div>
+                                          <p id="online-seat-info" class="text-[9px] text-cyan-200 font-semibold">Peran: Host Room (Pemain 1)</p>
+                                          </div>
+                                          <!-- Pilih Jumlah Pemain Compact -->
+                                          <div class="grid grid-cols-3 gap-1">
+                                            <button type="button" onclick="setPlayerCount(1)" id="count-btn-1" class="py-1.5 px-1.5 rounded-xl bg-rose-600/90 text-white font-black text-[10px] border border-white/40 shadow transition">
+                                              1P (vs Bot)
+                                            </button>
+                                            <button type="button" onclick="setPlayerCount(2)" id="count-btn-2" class="neon-pill-btn py-1.5 px-1.5 rounded-xl text-white/80 font-bold text-[10px] transition">
+                                              2 Pemain
+                                            </button>
+                                            <button type="button" onclick="setPlayerCount(3)" id="count-btn-3" class="neon-pill-btn py-1.5 px-1.5 rounded-xl text-white/80 font-bold text-[10px] transition">
+                                              3 Pemain
+                                            </button>
+                                          </div>
+                                          <!-- Slot Pemain (Ganti Nama & Geser 58 Foto Member) -->
+                                          <div id="player-slots-container" class="space-y-1.5 max-h-[46dvh] overflow-y-auto pr-0.5">
+                                          </div>
+                                          <button type="button" onclick="startGame()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600/90 to-pink-600/90 hover:from-rose-500 hover:to-pink-500 active:scale-[0.98] text-white font-black text-xs tracking-wider shadow-lg border border-white/30 transition flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-play text-[10px]">
+                                            </i>
+                                            <span>MULAI PERTARUNGAN</span>
+                                            </button>
+                                          </div>
+                                        </div>
+                                        <!-- =================================================================== -->
+                                        <!-- LAYAR 2: ARENA PERMAINAN ULAR TANGGA EKSTREM (NEON GLASS & COMPACT) -->
+                                        <!-- =================================================================== -->
+                                        <div id="game-screen" class="relative z-10 hidden w-full h-[100dvh] flex-col justify-between items-center py-1 px-1.5 sm:px-3 overflow-hidden">
+                                          <!-- Kolom Kiri (Saat Miring) / Bar Atas (Saat Tegak) -->
+                                          <div class="landscape-side-col w-full max-w-5xl flex items-center justify-between gap-1 shrink-0">
+                                            <div class="flex flex-wrap items-center gap-1">
+                                              <button type="button" onclick="confirmBackToSetup()" title="Menu" class="neon-pill-btn w-7 h-7 rounded-lg text-[10px] font-bold text-white flex items-center justify-center">
+                                                <i class="fa-solid fa-arrow-left">
+                                                </i>
+                                              </button>
+                                              <button type="button" onclick="toggleLandscapeMode()" id="rotate-screen-btn" title="Miringkan Layar Game" class="neon-pill-btn px-2 h-7 rounded-lg text-cyan-200 text-[10px] font-extrabold flex items-center gap-1">
+                                                <i class="fa-solid fa-rotate text-[9px]">
+                                                </i>
+                                                <span id="rotate-screen-label">Miring</span>
+                                                </button>
+                                                <button type="button" onclick="toggleInGameChatModal()" title="Chat Online Mabar" class="neon-pill-btn relative px-2 h-7 rounded-lg text-emerald-300 text-[10px] font-extrabold flex items-center gap-1">
+                                                  <i class="fa-solid fa-comments text-[9px]">
+                                                  </i>
+                                                  <span>Chat</span>
+                                                    <span id="chat-unread-dot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping">
+                                                    </span>
+                                                  </button>
+                                                  <button type="button" onclick="cycleArenaTheme()" title="Ganti Tema" class="neon-pill-btn w-7 h-7 rounded-lg text-cyan-300 flex items-center justify-center text-[10px]">
+                                                    <i class="fa-solid fa-palette">
+                                                    </i>
+                                                  </button>
+                                                  <button type="button" onclick="openMusicModal()" title="Cari & Putar Musik" class="neon-pill-btn w-7 h-7 rounded-lg text-rose-300 flex items-center justify-center text-[10px]">
+                                                    <i class="fa-solid fa-music">
+                                                    </i>
+                                                  </button>
+                                                  <button type="button" id="ingame-share-wa-btn" onclick="shareInviteWhatsApp()" title="Undang Teman via WhatsApp" class="hidden neon-pill-btn px-1.5 h-7 rounded-lg text-[9px] font-extrabold text-emerald-300 flex items-center gap-1">
+                                                    <i class="fa-brands fa-whatsapp">
+                                                    </i>
+                                                    <span id="ingame-room-tag">ROOM</span>
+                                                    </button>
+                                                    <button type="button" onclick="toggleSound()" id="sound-btn" class="neon-pill-btn w-7 h-7 rounded-lg text-cyan-300 flex items-center justify-center text-[10px]">
+                                                      <i id="sound-icon" class="fa-solid fa-volume-high">
+                                                      </i>
+                                                    </button>
+                                                  </div>
+                                                  <!-- Sudut Pemain 2 Compact Neon Glass -->
+                                                  <div id="corner-p2" class="glass-panel rounded-xl px-2 py-1 flex items-center gap-1.5">
+                                                    <img id="p2-hud-img" src="" alt="P2" class="w-7 h-7 rounded-full object-cover object-top border border-sky-400 shrink-0 bg-zinc-900">
+                                                    <div class="min-w-0 text-left flex-1">
+                                                      <p id="p2-hud-name" class="text-[10px] font-black text-white truncate max-w-[72px] sm:max-w-[110px]">Pemain 2</p>
+                                                        <p id="p2-hud-pos" class="text-[9px] font-bold text-sky-300">Petak 1/100</p>
+                                                        </div>
+                                                        <button type="button" id="p2-dice-btn" onclick="handleRollDice()" class="w-8 h-8 rounded-lg bg-sky-500/30 border border-sky-300/60 text-base flex items-center justify-center font-black transition active:scale-90">
+                                                          🎲
+                                                        </button>
+                                                      </div>
+                                                    </div>
+                                                    <!-- Tengah Full Screen: Papan 100 Petak Besar + Log Singkat -->
+                                                    <div class="flex-1 flex flex-col items-center justify-center my-auto min-h-0 min-w-0">
+                                                      <div id="board-wrapper" class="board-wrapper">
+                                                        <div id="board-grid" class="board-grid">
+                                                        </div>
+                                                        <svg id="board-overlay-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                                                        </svg>
+                                                        <div id="tokens-layer">
+                                                        </div>
+                                                      </div>
+                                                      <div id="battle-log" class="glass-panel w-full max-w-[480px] mt-1 px-2.5 py-0.5 rounded-lg text-[9px] sm:text-[10px] text-amber-200 font-semibold text-center truncate shrink-0">
+                                                        🔥 Giliran Pemain 1 • Klik dadu di sudutmu untuk mulai!
+                                                      </div>
+                                                    </div>
+                                                    <!-- Kolom Kanan (Saat Miring) / Bar Bawah (Saat Tegak): Pemain 1 & Pemain 3 -->
+                                                    <div class="landscape-side-col w-full max-w-5xl flex items-center justify-between gap-1 shrink-0">
+                                                      <!-- Sudut Pemain 1 Compact Neon Glass -->
+                                                      <div id="corner-p1" class="glass-panel rounded-xl px-2 py-1 flex items-center gap-1.5">
+                                                        <button type="button" id="p1-dice-btn" onclick="handleRollDice()" class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-600/85 to-pink-600/85 text-white border border-white/40 text-base flex items-center justify-center font-black shadow transition active:scale-90">
+                                                          🎲
+                                                        </button>
+                                                        <img id="p1-hud-img" src="" alt="P1" class="w-7 h-7 rounded-full object-cover object-top border border-rose-400 shrink-0 bg-zinc-900">
+                                                        <div class="min-w-0 text-left flex-1">
+                                                          <p id="p1-hud-name" class="text-[10px] font-black text-white truncate max-w-[72px] sm:max-w-[110px]">Pemain 1</p>
+                                                            <p id="p1-hud-pos" class="text-[9px] font-bold text-rose-300">Petak 1/100</p>
+                                                            </div>
+                                                          </div>
+                                                          <!-- Indikator Giliran -->
+                                                          <div class="hidden sm:flex flex-col items-center text-center px-2 py-0.5 rounded-xl glass-panel">
+                                                            <span class="text-[8px] font-bold uppercase tracking-wider text-white/70">Giliran</span>
+                                                              <span id="turn-badge" class="text-[10px] font-black text-rose-300 truncate max-w-[100px]">Pemain 1</span>
+                                                              </div>
+                                                              <!-- Sudut Pemain 3 Compact Neon Glass -->
+                                                              <div id="corner-p3" class="hidden glass-panel rounded-xl px-2 py-1 flex items-center gap-1.5">
+                                                                <img id="p3-hud-img" src="" alt="P3" class="w-7 h-7 rounded-full object-cover object-top border border-amber-400 shrink-0 bg-zinc-900">
+                                                                <div class="min-w-0 text-left flex-1">
+                                                                  <p id="p3-hud-name" class="text-[10px] font-black text-white truncate max-w-[72px] sm:max-w-[110px]">Pemain 3</p>
+                                                                    <p id="p3-hud-pos" class="text-[9px] font-bold text-amber-300">Petak 1/100</p>
+                                                                    </div>
+                                                                    <button type="button" id="p3-dice-btn" onclick="handleRollDice()" class="w-8 h-8 rounded-lg bg-amber-500/30 border border-amber-300/60 text-base flex items-center justify-center font-black transition active:scale-90">
+                                                                      🎲
+                                                                    </button>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                              <!-- Modal Chat Online Real-Time Mabar -->
+                                                              <div id="ingame-chat-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3" onclick="toggleInGameChatModal(false)">
+                                                                <div class="glass-panel w-full max-w-sm rounded-3xl p-4 space-y-3 flex flex-col max-h-[82dvh] border border-emerald-400/40" onclick="event.stopPropagation()">
+                                                                  <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                                                                    <div>
+                                                                      <h3 class="text-sm font-black text-white flex items-center gap-1.5">
+                                                                        <i class="fa-solid fa-comments text-emerald-400">
+                                                                        </i>
+                                                                        <span>Chat Online Mabar</span>
+                                                                        </h3>
+                                                                        <p id="chat-room-subtitle" class="text-[10px] text-cyan-300 font-bold">Obrolan langsung dengan teman satu room</p>
+                                                                        </div>
+                                                                        <button type="button" onclick="toggleInGameChatModal(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-xs">
+                                                                          <i class="fa-solid fa-xmark">
+                                                                          </i>
+                                                                        </button>
+                                                                      </div>
+                                                                      <!-- Tombol Quick Chat Ekspresi Cepat -->
+                                                                      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+                                                                        <button type="button" onclick="sendQuickChatMsg('Gas terus! 🔥')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-emerald-600 text-[10px] font-bold text-white shrink-0">Gas terus! 🔥</button>
+                                                                          <button type="button" onclick="sendQuickChatMsg('Awas kena ular! 🐍')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-rose-600 text-[10px] font-bold text-white shrink-0">Awas ular! 🐍</button>
+                                                                            <button type="button" onclick="sendQuickChatMsg('Hoki banget! 🚀')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-cyan-600 text-[10px] font-bold text-white shrink-0">Hoki banget! 🚀</button>
+                                                                              <button type="button" onclick="sendQuickChatMsg('Wkwkwk kena bom 💣')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-amber-600 text-[10px] font-bold text-white shrink-0">Kena bom 💣</button>
+                                                                              </div>
+                                                                              <div id="online-chat-messages" class="flex-1 min-h-[180px] max-h-[42dvh] overflow-y-auto space-y-2 pr-1 bg-black/35 rounded-2xl p-2.5 border border-white/10">
+                                                                              </div>
+                                                                              <form onsubmit="handleSendOnlineChat(event)" class="flex gap-1.5 shrink-0">
+                                                                                <input type="text" id="online-chat-input" placeholder="Ketik pesan chat ke lawan..." autocomplete="off" class="w-0 flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/55 border border-white/25 text-xs text-white placeholder-white/45 focus:outline-none focus:border-emerald-400">
+                                                                                <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition shrink-0">
+                                                                                  <i class="fa-solid fa-paper-plane">
+                                                                                  </i>
+                                                                                </button>
+                                                                              </form>
+                                                                            </div>
+                                                                          </div>
+                                                                          <!-- Script Utama Game + Sinkronisasi Mabar Online Real-Time -->
+                                                                          <script type="module">
+                                                                            import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+                                                                            import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+                                                                            import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+                                                                            // =====================================================================
+                                                                            // 58 FOTO ALL MEMBER JKT48
+                                                                            // =====================================================================
+                                                                            const memberPhotoUrls = [
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/8h4mMrn3.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/eRXUeU3U.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/EfJcG09l.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/wflLuler.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/vDpVY5R6.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/JnstrmIt.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/idNkJYuq.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/BdTmGYyl.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/14nRtWBNI.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/cObhMyVC.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/1af3w81vZ.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/6awbnWoJ.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/ZypYFLTP.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/VsnX9jD2.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/xSZiLY2u.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/ZgkmgqUv.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/14cCYR2t1.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/1eof7cvBq.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/PKjKhs1u.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/17xAREmeH.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/Nh3hDibY.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/KkhIFPsf.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/SIoOW6Zd.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/6lI1MMo0.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/J4opkUrT.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/PINn95Sy.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/Q3KNATr7.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/Dq7Sl36I.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/g6Nx6DpB.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/13RRLSj0T.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/yy6b380n.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/1cI2YjgCw.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/6rrydZDX.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/iZxNIulZ.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/cdZJLtiJ.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/ohwvUAIF.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/CyIEtjod.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/yIZfm167.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/iOqoJoqX.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/17zQWR0hR.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/h836CwjO.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/f1YKFYFq.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/17e37DjN8.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/lbCx0Wcx.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/126bdgfrh.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/YKsfTTRm.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/mngx9nlD.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/8gewuPtx.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/BKfCKXHK.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/8G64Ey90.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/wDjiENUt.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/19C9Yrbj2.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/FNi0YD7G.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/9kKz9nDA.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/GkdC33Cm.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/1drJS2OX0.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/XGyRvUzL.webp",
+                                                                            "https://cdn.imagetourls.com/uploads/tyImg/RONlDo5d.webp"
+                                                                            ];
+                                                                            // =====================================================================
+                                                                            // KONEKSI FIRESTORE UNTUK MABAR ONLINE JARAK JAUH
+                                                                            // =====================================================================
+                                                                            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                                                                            let db = null;
+                                                                            let auth = null;
+                                                                            let currentUser = null;
+                                                                            let roomUnsubscribe = null;
+                                                                            let broadcastChannel = null;
+                                                                            async function initOnlineBackend() {
+                                                                            try {
+                                                                            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                                                                            const firebaseConfig = JSON.parse(__firebase_config);
+                                                                            const app = initializeApp(firebaseConfig);
+                                                                            db = getFirestore(app);
+                                                                            auth = getAuth(app);
+                                                                            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                                                                            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                                                                            currentUser = cred.user;
+                                                                            } else {
+                                                                            const cred = await signInAnonymously(auth);
+                                                                            currentUser = cred.user;
+                                                                            }
+                                                                            }
+                                                                            } catch (e) {
+                                                                            console.warn('Firestore offline fallback active', e);
+                                                                            }
+                                                                            }
+                                                                            // =====================================================================
+                                                                            // STATE UTAMA PERMAINAN ULAR TANGGA EKSTREM
+                                                                            // =====================================================================
+                                                                            const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+                                                                            const ARENA_THEMES = [
+                                                                            { id: 'rose', label: 'Tema: Rose' },
+                                                                            { id: 'cyan', label: 'Tema: Cyan' },
+                                                                            { id: 'emerald', label: 'Tema: Emerald' },
+                                                                            { id: 'gold', label: 'Tema: Gold' }
+                                                                            ];
+                                                                            // Tangga Roket (Naik Cepat) & Ular Naga (Turun Jauh)
+                                                                            const LADDERS = {
+                                                                            4: 25,
+                                                                            13: 46,
+                                                                            22: 58,
+                                                                            33: 68,
+                                                                            42: 79,
+                                                                            54: 88,
+                                                                            62: 95
+                                                                            };
+                                                                            const SNAKES = {
+                                                                            27: 6,
+                                                                            40: 15,
+                                                                            56: 24,
+                                                                            71: 38,
+                                                                            85: 47,
+                                                                            93: 52,
+                                                                            98: 61
+                                                                            };
+                                                                            // Petak Bom & Petak Misteri Ekstrem
+                                                                            const BOMBS = new Set([17, 31, 49, 66, 77, 91]);
+                                                                            const MYSTERY = new Set([11, 29, 45, 64, 82]);
+                                                                            let themeIndex = 0;
+                                                                            let soundEnabled = true;
+                                                                            let playMode = 'local'; // 'local' | 'online'
+                                                                            let currentRoomCode = '';
+                                                                            let localSeatIndex = 0; // 0 = Host (P1), 1 = Guest P2, 2 = Guest P3
+                                                                            let playerCount = 1;
+                                                                            let pickerTargetIndex = 0;
+                                                                            let playerConfigs = [
+                                                                            { name: 'Member #1', photo: memberPhotoUrls[0], isBot: false },
+                                                                            { name: 'Member #8', photo: memberPhotoUrls[7], isBot: true },
+                                                                            { name: 'Member #15', photo: memberPhotoUrls[14], isBot: false }
+                                                                            ];
+                                                                            let activePlayers = [];
+                                                                            let currentTurn = 0;
+                                                                            let isAnimating = false;
+                                                                            let gameEnded = false;
+                                                                            let lastLogText = '🔥 Giliran Pemain 1 • Klik dadu di sudutmu untuk mulai!';
+                                                                            let lastDiceValue = 1;
+                                                                            let isForcedLandscape = false;
+                                                                            let roomChatMessages = [
+                                                                            { sender: 'Arena JKT48', text: 'Selamat bertarung! Gunakan chat ini untuk ngobrol saat mabar.', time: 'Baru saja', seat: -1 }
+                                                                            ];
+                                                                            // =====================================================================
+                                                                            // MODE LAYAR MIRING (LANDSCAPE) & CHAT ONLINE REAL-TIME
+                                                                            // =====================================================================
+                                                                            window.toggleLandscapeMode = async function () {
+                                                                            isForcedLandscape = !isForcedLandscape;
+                                                                            document.body.classList.toggle('force-landscape-mode', isForcedLandscape);
+                                                                            const lbl = document.getElementById('rotate-screen-label');
+                                                                            if (lbl) lbl.textContent = isForcedLandscape ? 'Tegak' : 'Miring';
+                                                                            try {
+                                                                            if (isForcedLandscape) {
+                                                                            if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                                                                            await document.documentElement.requestFullscreen();
+                                                                            }
+                                                                            if (screen.orientation && screen.orientation.lock) {
+                                                                            await screen.orientation.lock('landscape');
+                                                                            document.body.classList.remove('force-landscape-mode');
+                                                                            }
+                                                                            } else {
+                                                                            if (screen.orientation && screen.orientation.unlock) {
+                                                                            screen.orientation.unlock();
+                                                                            }
+                                                                            }
+                                                                            } catch (e) {}
+                                                                            showBanner(isForcedLandscape ? '📱 Mode Layar Miring aktif!' : '📱 Kembali ke layar normal', 'info');
+                                                                            };
+                                                                            window.toggleInGameChatModal = function (forceState) {
+                                                                            const modal = document.getElementById('ingame-chat-modal');
+                                                                            const dot = document.getElementById('chat-unread-dot');
+                                                                            if (!modal) return;
+                                                                            const shouldOpen = typeof forceState === 'boolean' ? forceState : modal.classList.contains('hidden');
+                                                                            if (shouldOpen) {
+                                                                            modal.classList.remove('hidden');
+                                                                            if (dot) dot.classList.add('hidden');
+                                                                            const sub = document.getElementById('chat-room-subtitle');
+                                                                            if (sub) {
+                                                                            sub.textContent = playMode === 'online' && currentRoomCode
+                                                                            ? `Room Online: ${currentRoomCode}`
+                                                                            : 'Chat Lokal (Aktifkan Mabar Online untuk chat jarak jauh)';
+                                                                            }
+                                                                            renderOnlineChatMessages();
+                                                                            setTimeout(() => document.getElementById('online-chat-input')?.focus(), 80);
+                                                                            } else {
+                                                                            modal.classList.add('hidden');
+                                                                            }
+                                                                            };
+                                                                            function renderOnlineChatMessages() {
+                                                                            const box = document.getElementById('online-chat-messages');
+                                                                            if (!box) return;
+                                                                            box.innerHTML = roomChatMessages.map(m => {
+                                                                            const isMine = m.seat === localSeatIndex;
+                                                                            return `
+                                                                            <div class="flex ${isMine ? 'justify-end' : 'justify-start'}">
+                                                                              <div class="max-w-[82%] px-3 py-1.5 rounded-2xl text-xs ${isMine ? 'bg-emerald-600 text-white rounded-br-sm' : 'bg-white/15 text-white rounded-bl-sm'}">
+                                                                                <div class="flex items-center justify-between gap-2 text-[9px] opacity-80 font-extrabold mb-0.5">
+                                                                                  <span>${m.sender}</span>
+                                                                                    <span>${m.time || ''}</span>
+                                                                                    </div>
+                                                                                    <p class="leading-snug break-words">${m.text}</p>
+                                                                                    </div>
+                                                                                  </div>
+                                                                                  `;
+                                                                                  }).join('');
+                                                                                  box.scrollTop = box.scrollHeight;
+                                                                                  }
+                                                                                  window.sendQuickChatMsg = function (text) {
+                                                                                  appendAndSyncChatMessage(text);
+                                                                                  };
+                                                                                  window.handleSendOnlineChat = function (e) {
+                                                                                  e.preventDefault();
+                                                                                  const inp = document.getElementById('online-chat-input');
+                                                                                  const txt = (inp?.value || '').trim();
+                                                                                  if (!txt) return;
+                                                                                  if (inp) inp.value = '';
+                                                                                  appendAndSyncChatMessage(txt);
+                                                                                  };
+                                                                                  function appendAndSyncChatMessage(text) {
+                                                                                  const senderPlayer = activePlayers[localSeatIndex] || playerConfigs[localSeatIndex] || { name: 'Pemain' };
+                                                                                  const msgObj = {
+                                                                                  sender: senderPlayer.name,
+                                                                                  text,
+                                                                                  time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                                                                                  seat: localSeatIndex
+                                                                                  };
+                                                                                  roomChatMessages.push(msgObj);
+                                                                                  if (roomChatMessages.length > 50) roomChatMessages = roomChatMessages.slice(-50);
+                                                                                  renderOnlineChatMessages();
+                                                                                  if (playMode === 'online' && currentRoomCode) {
+                                                                                  pushRoomStateToCloud(!document.getElementById('game-screen').classList.contains('hidden'));
+                                                                                  }
+                                                                                  }
+                                                                                  function applyRemoteRoomSnapshot(data) {
+                                                                                  if (!data || data.roomCode !== currentRoomCode) return;
+                                                                                  try {
+                                                                                  if (data.playerConfigs) {
+                                                                                  playerConfigs = JSON.parse(data.playerConfigs);
+                                                                                  }
+                                                                                  if (data.playerCount) {
+                                                                                  playerCount = data.playerCount;
+                                                                                  }
+                                                                                  if (data.started && data.activePlayers) {
+                                                                                  const parsedPlayers = JSON.parse(data.activePlayers);
+                                                                                  if (Array.isArray(parsedPlayers) && parsedPlayers.length >= 2) {
+                                                                                  activePlayers = parsedPlayers;
+                                                                                  currentTurn = typeof data.currentTurn === 'number' ? data.currentTurn : 0;
+                                                                                  lastLogText = data.lastLogText || lastLogText;
+                                                                                  lastDiceValue = data.lastDiceValue || 1;
+                                                                                  gameEnded = Boolean(data.gameEnded);
+                                                                                  if (document.getElementById('game-screen').classList.contains('hidden')) {
+                                                                                  launchArenaFromState();
+                                                                                  } else {
+                                                                                  updateHudAndTokens();
+                                                                                  document.getElementById('battle-log').textContent = lastLogText;
+                                                                                  if (gameEnded) {
+                                                                                  const winner = activePlayers.find(p => p.pos >= 100);
+                                                                                  if (winner) openWinnerModal(winner);
+                                                                                  }
+                                                                                  }
+                                                                                  }
+                                                                                  } else {
+                                                                                  renderPlayerSlots();
+                                                                                  }
+                                                                                  } catch (e) {}
+                                                                                  }
+                                                                                  function subscribeToOnlineRoom(roomCode) {
+                                                                                  if (roomUnsubscribe) {
+                                                                                  roomUnsubscribe();
+                                                                                  roomUnsubscribe = null;
+                                                                                  }
+                                                                                  try {
+                                                                                  if (!broadcastChannel) broadcastChannel = new BroadcastChannel('jkt48_snake_ladder_room');
+                                                                                  broadcastChannel.onmessage = (ev) => applyRemoteRoomSnapshot(ev.data);
+                                                                                  } catch (e) {}
+                                                                                  if (db && currentUser && roomCode) {
+                                                                                  const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'snake_rooms', roomCode);
+                                                                                  roomUnsubscribe = onSnapshot(
+                                                                                  roomRef,
+                                                                                  (snap) => {
+                                                                                  if (snap.exists()) {
+                                                                                  applyRemoteRoomSnapshot(snap.data());
+                                                                                  }
+                                                                                  },
+                                                                                  (err) => {
+                                                                                  console.warn('Room listener warning:', err);
+                                                                                  }
+                                                                                  );
+                                                                                  }
+                                                                                  }
+                                                                                  // =====================================================================
+                                                                                  // SETUP PEMAIN (1 - 3 PEMAIN, FOTO 58 MEMBER GESER & GANTI NAMA)
+                                                                                  // =====================================================================
+                                                                                  window.setPlayerCount = function (count) {
+                                                                                  playerCount = count;
+                                                                                  [1, 2, 3].forEach(n => {
+                                                                                  const btn = document.getElementById(`count-btn-${n}`);
+                                                                                  if (!btn) return;
+                                                                                  if (n === count) {
+                                                                                  btn.className = 'py-1.5 px-1.5 rounded-xl bg-rose-600/90 text-white font-black text-[10px] border border-white/40 shadow transition';
+                                                                                  } else {
+                                                                                  btn.className = 'neon-pill-btn py-1.5 px-1.5 rounded-xl text-white/80 font-bold text-[10px] transition';
+                                                                                  }
+                                                                                  });
+                                                                                  if (count === 1 && playMode === 'local') {
+                                                                                  playerConfigs[1].isBot = true;
+                                                                                  if (!playerConfigs[1].name.includes('Bot')) {
+                                                                                  playerConfigs[1].name = 'Bot Member #8';
+                                                                                  }
+                                                                                  } else {
+                                                                                  playerConfigs[1].isBot = false;
+                                                                                  if (playerConfigs[1].name.startsWith('Bot ')) {
+                                                                                  playerConfigs[1].name = 'Member #8';
+                                                                                  }
+                                                                                  }
+                                                                                  renderPlayerSlots();
+                                                                                  };
+                                                                                  window.renamePlayerSlot = function (idx, val) {
+                                                                                  if (!playerConfigs[idx]) return;
+                                                                                  playerConfigs[idx].name = val.trim() || `Member #${idx + 1}`;
+                                                                                  };
+                                                                                  window.pickMemberForSlot = function (slotIdx, url, memberNum) {
+                                                                                  if (!playerConfigs[slotIdx]) return;
+                                                                                  playerConfigs[slotIdx].photo = url;
+                                                                                  const curName = playerConfigs[slotIdx].name;
+                                                                                  if (/^(Bot )?Member #\d+$/.test(curName)) {
+                                                                                  playerConfigs[slotIdx].name = playerConfigs[slotIdx].isBot ? `Bot Member #${memberNum}` : `Member #${memberNum}`;
+                                                                                  }
+                                                                                  renderPlayerSlots();
+                                                                                  };
+                                                                                  function renderPlayerSlots() {
+                                                                                  const container = document.getElementById('player-slots-container');
+                                                                                  if (!container) return;
+                                                                                  const visibleSlots = playerCount === 1 ? [0, 1] : (playerCount === 2 ? [0, 1] : [0, 1, 2]);
+                                                                                  const badgeColors = ['border-rose-400/50', 'border-sky-400/50', 'border-amber-400/50'];
+                                                                                  const labelColors = ['text-rose-300', 'text-sky-300', 'text-amber-300'];
+                                                                                  container.innerHTML = visibleSlots.map((idx) => {
+                                                                                  const cfg = playerConfigs[idx];
+                                                                                  const roleLabel = idx === 1 && playerCount === 1 && playMode === 'local'
+                                                                                  ? 'Lawan Bot AI'
+                                                                                  : `Pemain ${idx + 1}`;
+                                                                                  const slidesHtml = memberPhotoUrls.map((url, mIdx) => {
+                                                                                  const picked = cfg.photo === url;
+                                                                                  return `
+                                                                                  <button type="button" onclick="pickMemberForSlot(${idx}, '${url}', ${mIdx + 1})" class="member-swipe-slide ${picked ? 'is-picked' : ''}">
+                                                                                    <img src="${url}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/200x260/e11d48/ffffff?text=%23${mIdx + 1}';" alt="Member ${mIdx + 1}" class="w-full h-full object-cover object-top block">
+                                                                                    <span class="absolute bottom-1 left-1 right-1 bg-black/70 text-[9px] font-extrabold text-white rounded px-1 py-0.5 truncate">
+                                                                                      ${picked ? 'DIPILIH' : '#' + (mIdx + 1)}
+                                                                                    </span>
+                                                                                  </button>
+                                                                                  `;
+                                                                                  }).join('');
+                                                                                  return `
+                                                                                  <div class="glass-panel rounded-xl p-2 space-y-1.5 w-full overflow-hidden">
+                                                                                    <div class="flex items-center gap-1.5 min-w-0">
+                                                                                      <button type="button" onclick="openMemberPicker(${idx})" title="Buka Galeri 58 Foto" class="relative w-9 h-9 rounded-full overflow-hidden border border-white/60 shrink-0 bg-zinc-900 group">
+                                                                                        <img src="${cfg.photo}" onerror="this.onerror=null; this.src='https://placehold.co/150x150/e11d48/ffffff?text=48';" alt="${cfg.name}" class="w-full h-full object-cover object-top">
+                                                                                        <span class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[9px] font-bold transition">
+                                                                                          <i class="fa-solid fa-camera">
+                                                                                          </i>
+                                                                                        </span>
+                                                                                      </button>
+                                                                                      <div class="min-w-0 flex-1">
+                                                                                        <div class="flex items-center justify-between gap-1 mb-0.5">
+                                                                                          <span class="text-[9px] font-extrabold uppercase tracking-wider ${labelColors[idx]}">${roleLabel}</span>
+                                                                                            <button type="button" onclick="openMemberPicker(${idx})" class="text-[9px] font-bold text-cyan-300 hover:underline shrink-0">
+                                                                                              58 Foto
+                                                                                            </button>
+                                                                                          </div>
+                                                                                          <input type="text" value="${cfg.name.replace(/"/g, '&quot;')}" oninput="renamePlayerSlot(${idx}, this.value)" placeholder="Nama pemain..." class="w-full min-w-0 px-2 py-1 rounded-lg bg-black/35 border border-white/20 text-[11px] font-extrabold text-white placeholder-white/40 focus:outline-none focus:border-rose-400">
+                                                                                        </div>
+                                                                                      </div>
+                                                                                      <!-- Rel Geser Foto Member Penuh -->
+                                                                                      <div class="member-swipe-rail no-scrollbar">${slidesHtml}</div>
+                                                                                      </div>
+                                                                                      `;
+                                                                                      }).join('');
+                                                                                      }
+                                                                                      window.openMemberPicker = function (slotIdx) {
+                                                                                      pickerTargetIndex = slotIdx;
+                                                                                      const lbl = document.getElementById('picker-target-label');
+                                                                                      if (lbl) lbl.textContent = `Pemain ${slotIdx + 1} (${playerConfigs[slotIdx].name})`;
+                                                                                      document.getElementById('picker-search-input').value = '';
+                                                                                      renderMemberPickerGrid();
+                                                                                      document.getElementById('member-picker-modal').classList.remove('hidden');
+                                                                                      };
+                                                                                      window.closeMemberPicker = function () {
+                                                                                      document.getElementById('member-picker-modal').classList.add('hidden');
+                                                                                      };
+                                                                                      window.renderMemberPickerGrid = function () {
+                                                                                      const grid = document.getElementById('picker-member-grid');
+                                                                                      const q = (document.getElementById('picker-search-input')?.value || '').trim();
+                                                                                      if (!grid) return;
+                                                                                      const items = memberPhotoUrls
+                                                                                      .map((url, i) => ({ url, num: i + 1 }))
+                                                                                      .filter(item => !q || item.num.toString().includes(q));
+                                                                                      grid.innerHTML = items.map(item => `
+                                                                                      <button type="button" onclick="selectFromPickerModal('${item.url}', ${item.num})" class="aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white/15 hover:border-rose-400 relative bg-zinc-900 group transition">
+                                                                                        <img src="${item.url}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/240x300/e11d48/ffffff?text=%23${item.num}';" alt="Member ${item.num}" class="w-full h-full object-cover object-top group-hover:scale-105 transition">
+                                                                                        <span class="absolute bottom-1.5 left-1.5 right-1.5 bg-black/70 text-white text-[10px] font-black rounded-lg py-0.5 text-center">
+                                                                                          Member #${item.num}
+                                                                                        </span>
+                                                                                      </button>
+                                                                                      `).join('');
+                                                                                      };
+                                                                                      window.selectFromPickerModal = function (url, num) {
+                                                                                      pickMemberForSlot(pickerTargetIndex, url, num);
+                                                                                      closeMemberPicker();
+                                                                                      };
+                                                                                      window.uploadCustomMemberPhoto = function (event) {
+                                                                                      const file = event.target.files && event.target.files[0];
+                                                                                      if (!file) return;
+                                                                                      const reader = new FileReader();
+                                                                                      reader.onload = (e) => {
+                                                                                      playerConfigs[pickerTargetIndex].photo = e.target.result;
+                                                                                      renderPlayerSlots();
+                                                                                      closeMemberPicker();
+                                                                                      showBanner('📸 Foto karakter berhasil dipasang!', 'info');
+                                                                                      };
+                                                                                      reader.readAsDataURL(file);
+                                                                                      event.target.value = '';
+                                                                                      };
+                                                                                      // =====================================================================
+                                                                                      // KONTROL MODE MABAR ONLINE, TEMA, SUARA & EFEK VISUAL
+                                                                                      // =====================================================================
+                                                                                      function generateRoomCode() {
+                                                                                      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                                                                                      let code = '';
+                                                                                      for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+                                                                                      return code;
+                                                                                      }
+                                                                                      function getInviteUrl() {
+                                                                                      const url = new URL(window.location.href);
+                                                                                      url.searchParams.set('room', currentRoomCode);
+                                                                                      return url.toString();
+                                                                                      }
+                                                                                      window.setPlayMode = function (mode) {
+                                                                                      playMode = mode;
+                                                                                      const localBtn = document.getElementById('mode-local-btn');
+                                                                                      const onlineBtn = document.getElementById('mode-online-btn');
+                                                                                      const panel = document.getElementById('online-room-panel');
+                                                                                      if (mode === 'online') {
+                                                                                      if (localBtn) localBtn.className = 'col-span-2 py-1 px-1.5 rounded-lg text-white/75 hover:text-white font-bold text-[10px] transition truncate';
+                                                                                      if (onlineBtn) onlineBtn.className = 'col-span-3 py-1 px-1.5 rounded-lg bg-emerald-600/90 text-white font-extrabold text-[10px] shadow transition truncate';
+                                                                                      if (panel) panel.classList.remove('hidden');
+                                                                                      if (!currentRoomCode) currentRoomCode = generateRoomCode();
+                                                                                      const codeDisp = document.getElementById('room-code-display');
+                                                                                      if (codeDisp) codeDisp.textContent = currentRoomCode;
+                                                                                      if (playerCount === 1) setPlayerCount(2);
+                                                                                      else renderPlayerSlots();
+                                                                                      subscribeToOnlineRoom(currentRoomCode);
+                                                                                      pushRoomStateToCloud(false);
+                                                                                      } else {
+                                                                                      if (localBtn) localBtn.className = 'col-span-2 py-1 px-1.5 rounded-lg bg-rose-600/90 text-white font-extrabold text-[10px] shadow transition truncate';
+                                                                                      if (onlineBtn) onlineBtn.className = 'col-span-3 py-1 px-1.5 rounded-lg text-white/75 hover:text-white font-bold text-[10px] transition truncate';
+                                                                                      if (panel) panel.classList.add('hidden');
+                                                                                      setPlayerCount(playerCount);
+                                                                                      }
+                                                                                      };
+                                                                                      window.joinRoomByCode = function () {
+                                                                                      const inp = document.getElementById('join-room-input');
+                                                                                      const code = (inp?.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                                                                                      if (!code) {
+                                                                                      showBanner('⚠️ Masukkan kode room teman terlebih dahulu!', 'danger');
+                                                                                      return;
+                                                                                      }
+                                                                                      currentRoomCode = code;
+                                                                                      localSeatIndex = 1;
+                                                                                      const codeDisp = document.getElementById('room-code-display');
+                                                                                      const seatInfo = document.getElementById('online-seat-info');
+                                                                                      if (codeDisp) codeDisp.textContent = code;
+                                                                                      if (seatInfo) seatInfo.textContent = 'Peran kamu: Tamu Mabar (Pemain 2)';
+                                                                                      subscribeToOnlineRoom(code);
+                                                                                      showBanner(`✅ Bergabung ke Room ${code}!`, 'ladder');
+                                                                                      };
+                                                                                      window.copyInviteLink = function () {
+                                                                                      if (!currentRoomCode) currentRoomCode = generateRoomCode();
+                                                                                      const link = getInviteUrl();
+                                                                                      const ta = document.createElement('textarea');
+                                                                                      ta.value = link;
+                                                                                      ta.style.position = 'fixed';
+                                                                                      ta.style.opacity = '0';
+                                                                                      document.body.appendChild(ta);
+                                                                                      ta.select();
+                                                                                      document.execCommand('copy');
+                                                                                      document.body.removeChild(ta);
+                                                                                      showBanner(`🔗 Link Room ${currentRoomCode} disalin!`, 'info');
+                                                                                      };
+                                                                                      window.shareInviteWhatsApp = function () {
+                                                                                      if (!currentRoomCode) currentRoomCode = generateRoomCode();
+                                                                                      const link = getInviteUrl();
+                                                                                      const text = `Ayo mabar Ular Tangga Ekstrem All Member JKT48!\nKode Room: *${currentRoomCode}*\nKlik link: ${link}`;
+                                                                                      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+                                                                                      };
+                                                                                      async function pushRoomStateToCloud(started = true) {
+                                                                                      if (playMode !== 'online' || !currentRoomCode) return;
+                                                                                      const payload = {
+                                                                                      roomCode: currentRoomCode,
+                                                                                      started,
+                                                                                      playerCount,
+                                                                                      playerConfigs: JSON.stringify(playerConfigs),
+                                                                                      activePlayers: JSON.stringify(activePlayers),
+                                                                                      roomChatMessages: JSON.stringify(roomChatMessages),
+                                                                                      currentTurn,
+                                                                                      lastLogText,
+                                                                                      lastDiceValue,
+                                                                                      gameEnded,
+                                                                                      updatedAt: Date.now()
+                                                                                      };
+                                                                                      try {
+                                                                                      if (broadcastChannel) broadcastChannel.postMessage(payload);
+                                                                                      } catch (e) {}
+                                                                                      try {
+                                                                                      if (db && currentUser) {
+                                                                                      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'snake_rooms', currentRoomCode);
+                                                                                      await setDoc(roomRef, payload, { merge: true });
+                                                                                      }
+                                                                                      } catch (e) {}
+                                                                                      }
+                                                                                      window.cycleArenaTheme = function () {
+                                                                                      themeIndex = (themeIndex + 1) % ARENA_THEMES.length;
+                                                                                      const theme = ARENA_THEMES[themeIndex];
+                                                                                      if (theme.id === 'rose') document.body.removeAttribute('data-theme');
+                                                                                      else document.body.setAttribute('data-theme', theme.id);
+                                                                                      const btn = document.getElementById('setup-theme-btn');
+                                                                                      if (btn) btn.textContent = theme.label;
+                                                                                      showBanner(`🎨 ${theme.label} aktif`, 'info');
+                                                                                      };
+                                                                                      window.toggleSound = function () {
+                                                                                      soundEnabled = !soundEnabled;
+                                                                                      const icon = document.getElementById('sound-icon');
+                                                                                      if (icon) icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-400';
+                                                                                      showBanner(soundEnabled ? '🔊 Efek suara aktif' : '🔇 Efek suara dimatikan', 'info');
+                                                                                      };
+                                                                                      let bannerTimer = null;
+                                                                                      function showBanner(text, type = 'info') {
+                                                                                      const el = document.getElementById('event-banner');
+                                                                                      if (!el) return;
+                                                                                      const styles = {
+                                                                                      info: 'bg-zinc-900/95 border-cyan-400 text-white',
+                                                                                      ladder: 'bg-emerald-950/95 border-emerald-400 text-emerald-200',
+                                                                                      danger: 'bg-rose-950/95 border-rose-400 text-rose-200',
+                                                                                      mystery: 'bg-purple-950/95 border-amber-400 text-amber-200'
+                                                                                      };
+                                                                                      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl px-4 py-3 text-center font-extrabold text-xs sm:text-sm shadow-2xl border-2 transition-all duration-300 ${styles[type] || styles.info}`;
+                                                                                      el.textContent = text;
+                                                                                      el.classList.remove('hidden');
+                                                                                      clearTimeout(bannerTimer);
+                                                                                      bannerTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+                                                                                      }
+                                                                                      function triggerExtremeShake() {
+                                                                                      const board = document.getElementById('board-wrapper');
+                                                                                      if (!board) return;
+                                                                                      board.classList.remove('shake-extreme');
+                                                                                      void board.offsetWidth;
+                                                                                      board.classList.add('shake-extreme');
+                                                                                      }
+                                                                                      let sfxCtx = null;
+                                                                                      function playSoundEffect(type) {
+                                                                                      if (!soundEnabled) return;
+                                                                                      try {
+                                                                                      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                                                                                      if (!sfxCtx) sfxCtx = new AudioCtx();
+                                                                                      if (sfxCtx.state === 'suspended') sfxCtx.resume();
+                                                                                      const now = sfxCtx.currentTime;
+                                                                                      const osc = sfxCtx.createOscillator();
+                                                                                      const gain = sfxCtx.createGain();
+                                                                                      osc.connect(gain);
+                                                                                      gain.connect(sfxCtx.destination);
+                                                                                      if (type === 'dice') {
+                                                                                      osc.type = 'triangle';
+                                                                                      osc.frequency.setValueAtTime(340, now);
+                                                                                      osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+                                                                                      gain.gain.setValueAtTime(0.08, now);
+                                                                                      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                                                                                      osc.start(now);
+                                                                                      osc.stop(now + 0.16);
+                                                                                      } else if (type === 'step') {
+                                                                                      osc.type = 'sine';
+                                                                                      osc.frequency.setValueAtTime(480, now);
+                                                                                      gain.gain.setValueAtTime(0.06, now);
+                                                                                      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                                                                                      osc.start(now);
+                                                                                      osc.stop(now + 0.08);
+                                                                                      } else if (type === 'ladder') {
+                                                                                      osc.type = 'sine';
+                                                                                      osc.frequency.setValueAtTime(440, now);
+                                                                                      osc.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+                                                                                      gain.gain.setValueAtTime(0.12, now);
+                                                                                      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                                                                                      osc.start(now);
+                                                                                      osc.stop(now + 0.3);
+                                                                                      } else if (type === 'snake' || type === 'bomb') {
+                                                                                      osc.type = 'sawtooth';
+                                                                                      osc.frequency.setValueAtTime(240, now);
+                                                                                      osc.frequency.exponentialRampToValueAtTime(85, now + 0.34);
+                                                                                      gain.gain.setValueAtTime(0.12, now);
+                                                                                      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+                                                                                      osc.start(now);
+                                                                                      osc.stop(now + 0.36);
+                                                                                      } else if (type === 'win') {
+                                                                                      osc.type = 'triangle';
+                                                                                      osc.frequency.setValueAtTime(523.25, now);
+                                                                                      osc.frequency.setValueAtTime(659.25, now + 0.12);
+                                                                                      osc.frequency.setValueAtTime(783.99, now + 0.24);
+                                                                                      gain.gain.setValueAtTime(0.14, now);
+                                                                                      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                                                                                      osc.start(now);
+                                                                                      osc.stop(now + 0.5);
+                                                                                      }
+                                                                                      } catch (e) {}
+                                                                                      }
+                                                                                      // =====================================================================
+                                                                                      // MEMBANGUN PAPAN 100 PETAK + GARIS ULAR & TANGGA
+                                                                                      // =====================================================================
+                                                                                      function getCellCoordinates(cellNum) {
+                                                                                      const clamped = Math.max(1, Math.min(100, cellNum));
+                                                                                      const zeroIdx = clamped - 1;
+                                                                                      const rowFromBottom = Math.floor(zeroIdx / 10);
+                                                                                      const colInRow = zeroIdx % 10;
+                                                                                      const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
+                                                                                      const rowFromTop = 9 - rowFromBottom;
+                                                                                      return {
+                                                                                      xPercent: (col + 0.5) * 10,
+                                                                                      yPercent: (rowFromTop + 0.5) * 10,
+                                                                                      xSvg: (col + 0.5) * 100,
+                                                                                      ySvg: (rowFromTop + 0.5) * 100
+                                                                                      };
+                                                                                      }
+                                                                                      function buildBoardVisuals() {
+                                                                                      const grid = document.getElementById('board-grid');
+                                                                                      const svg = document.getElementById('board-overlay-svg');
+                                                                                      if (!grid || !svg) return;
+                                                                                      grid.innerHTML = '';
+                                                                                      for (let r = 0; r < 10; r++) {
+                                                                                      const rowFromBottom = 9 - r;
+                                                                                      for (let c = 0; c < 10; c++) {
+                                                                                      const colInRow = rowFromBottom % 2 === 0 ? c : 9 - c;
+                                                                                      const num = rowFromBottom * 10 + colInRow + 1;
+                                                                                      const cell = document.createElement('div');
+                                                                                      const isAlt = (r + c) % 2 === 1;
+                                                                                      let extraBg = isAlt ? 'background: rgba(244, 63, 94, 0.14);' : 'background: rgba(15, 23, 42, 0.28);';
+                                                                                      let iconHtml = '';
+                                                                                      if (num === 100) {
+                                                                                      extraBg = 'background: linear-gradient(135deg, rgba(245,158,11,0.55), rgba(225,29,72,0.55));';
+                                                                                      iconHtml = '<span class="cell-icon">👑</span>';
+                                                                                      } else if (LADDERS[num]) {
+                                                                                      iconHtml = '<span class="cell-icon">🚀</span>';
+                                                                                      } else if (SNAKES[num]) {
+                                                                                      iconHtml = '<span class="cell-icon">🐍</span>';
+                                                                                      } else if (BOMBS.has(num)) {
+                                                                                      iconHtml = '<span class="cell-icon">💣</span>';
+                                                                                      } else if (MYSTERY.has(num)) {
+                                                                                      iconHtml = '<span class="cell-icon">⚡</span>';
+                                                                                      }
+                                                                                      cell.className = 'board-cell';
+                                                                                      cell.style.cssText = extraBg;
+                                                                                      cell.innerHTML = `<span class="cell-num">${num}</span>${iconHtml}`;
+                                                                                      grid.appendChild(cell);
+                                                                                      }
+                                                                                      }
+                                                                                      // Gambar Tangga & Ular Naga Melingkar di SVG Overlay
+                                                                                      let svgMarkup = '';
+                                                                                      // Tangga Roket
+                                                                                      Object.entries(LADDERS).forEach(([fromStr, toNum]) => {
+                                                                                      const p1 = getCellCoordinates(Number(fromStr));
+                                                                                      const p2 = getCellCoordinates(Number(toNum));
+                                                                                      const dx = p2.xSvg - p1.xSvg;
+                                                                                      const dy = p2.ySvg - p1.ySvg;
+                                                                                      const len = Math.hypot(dx, dy) || 1;
+                                                                                      const nx = (-dy / len) * 14;
+                                                                                      const ny = (dx / len) * 14;
+                                                                                      svgMarkup += `
+                                                                                      <line x1="${p1.xSvg + nx}" y1="${p1.ySvg + ny}" x2="${p2.xSvg + nx}" y2="${p2.ySvg + ny}" stroke="#34d399" stroke-width="7" stroke-linecap="round" opacity="0.88" />
+                                                                                      <line x1="${p1.xSvg - nx}" y1="${p1.ySvg - ny}" x2="${p2.xSvg - nx}" y2="${p2.ySvg - ny}" stroke="#34d399" stroke-width="7" stroke-linecap="round" opacity="0.88" />
+                                                                                      `;
+                                                                                      const steps = Math.max(4, Math.floor(len / 42));
+                                                                                      for (let s = 1; s < steps; s++) {
+                                                                                      const t = s / steps;
+                                                                                      const rx = p1.xSvg + dx * t;
+                                                                                      const ry = p1.ySvg + dy * t;
+                                                                                      svgMarkup += `<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round" />`;
+                                                                                      }
+                                                                                      });
+                                                                                      // Ular Naga Berkelok
+                                                                                      Object.entries(SNAKES).forEach(([headStr, tailNum]) => {
+                                                                                      const h = getCellCoordinates(Number(headStr));
+                                                                                      const t = getCellCoordinates(Number(tailNum));
+                                                                                      const midX1 = h.xSvg + (t.xSvg - h.xSvg) * 0.33 + 55;
+                                                                                      const midY1 = h.ySvg + (t.ySvg - h.ySvg) * 0.33;
+                                                                                      const midX2 = h.xSvg + (t.xSvg - h.xSvg) * 0.66 - 55;
+                                                                                      const midY2 = h.ySvg + (t.ySvg - h.ySvg) * 0.66;
+                                                                                      svgMarkup += `
+                                                                                      <path d="M ${h.xSvg} ${h.ySvg} C ${midX1} ${midY1}, ${midX2} ${midY2}, ${t.xSvg} ${t.ySvg}" fill="none" stroke="#fb7185" stroke-width="11" stroke-linecap="round" opacity="0.85" />
+                                                                                      <path d="M ${h.xSvg} ${h.ySvg} C ${midX1} ${midY1}, ${midX2} ${midY2}, ${t.xSvg} ${t.ySvg}" fill="none" stroke="#ffe4e6" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" opacity="0.85" />
+                                                                                      <circle cx="${h.xSvg}" cy="${h.ySvg}" r="13" fill="#e11d48" stroke="#ffffff" stroke-width="3" />
+                                                                                      `;
+                                                                                      });
+                                                                                      svg.innerHTML = svgMarkup;
+                                                                                      }
+                                                                                      // =====================================================================
+                                                                                      // MULAI GAME & SINKRONISASI TAMPILAN ARENA
+                                                                                      // =====================================================================
+                                                                                      window.startGame = function () {
+                                                                                      const totalSlots = playerCount === 1 ? 2 : playerCount;
+                                                                                      activePlayers = [];
+                                                                                      for (let i = 0; i < totalSlots; i++) {
+                                                                                      activePlayers.push({
+                                                                                      id: i,
+                                                                                      name: playerConfigs[i].name || `Member #${i + 1}`,
+                                                                                      photo: playerConfigs[i].photo || memberPhotoUrls[i],
+                                                                                      isBot: playerCount === 1 && playMode === 'local' && i === 1,
+                                                                                      pos: 1
+                                                                                      });
+                                                                                      }
+                                                                                      currentTurn = 0;
+                                                                                      isAnimating = false;
+                                                                                      gameEnded = false;
+                                                                                      lastDiceValue = 1;
+                                                                                      lastLogText = `🔥 Giliran ${activePlayers[0].name} • Klik dadu untuk melempar!`;
+                                                                                      launchArenaFromState();
+                                                                                      if (playMode === 'online') {
+                                                                                      pushRoomStateToCloud(true);
+                                                                                      }
+                                                                                      };
+                                                                                      function launchArenaFromState() {
+                                                                                      document.getElementById('setup-screen').classList.add('hidden');
+                                                                                      document.getElementById('winner-modal').classList.add('hidden');
+                                                                                      const gameScreen = document.getElementById('game-screen');
+                                                                                      gameScreen.classList.remove('hidden');
+                                                                                      gameScreen.classList.add('flex');
+                                                                                      const waBtn = document.getElementById('ingame-share-wa-btn');
+                                                                                      const roomTag = document.getElementById('ingame-room-tag');
+                                                                                      if (playMode === 'online' && currentRoomCode) {
+                                                                                      waBtn.classList.remove('hidden');
+                                                                                      roomTag.textContent = currentRoomCode;
+                                                                                      } else {
+                                                                                      waBtn.classList.add('hidden');
+                                                                                      }
+                                                                                      buildBoardVisuals();
+                                                                                      renderTokensOnBoard();
+                                                                                      updateHudAndTokens();
+                                                                                      document.getElementById('battle-log').textContent = lastLogText;
+                                                                                      }
+                                                                                      function renderTokensOnBoard() {
+                                                                                      const layer = document.getElementById('tokens-layer');
+                                                                                      if (!layer) return;
+                                                                                      const borderRings = ['border-2 border-rose-400', 'border-2 border-sky-400', 'border-2 border-amber-400'];
+                                                                                      layer.innerHTML = activePlayers.map((p, idx) => `
+                                                                                      <div id="token-p${idx}" class="player-token ${borderRings[idx] || borderRings[0]}">
+                                                                                        <img src="${p.photo}" onerror="this.onerror=null; this.src='https://placehold.co/120x120/e11d48/ffffff?text=P${idx + 1}';" alt="${p.name}">
+                                                                                      </div>
+                                                                                      `).join('');
+                                                                                      }
+                                                                                      function updateHudAndTokens() {
+                                                                                      if (!activePlayers || activePlayers.length === 0) return;
+                                                                                      // Update HUD Pemain 1, 2, 3
+                                                                                      const p1 = activePlayers[0];
+                                                                                      if (p1) {
+                                                                                      document.getElementById('p1-hud-img').src = p1.photo;
+                                                                                      document.getElementById('p1-hud-name').textContent = p1.name;
+                                                                                      document.getElementById('p1-hud-pos').textContent = `Petak ${p1.pos}/100`;
+                                                                                      }
+                                                                                      const p2 = activePlayers[1];
+                                                                                      if (p2) {
+                                                                                      document.getElementById('p2-hud-img').src = p2.photo;
+                                                                                      document.getElementById('p2-hud-name').textContent = p2.name;
+                                                                                      document.getElementById('p2-hud-pos').textContent = `Petak ${p2.pos}/100`;
+                                                                                      }
+                                                                                      const p3Corner = document.getElementById('corner-p3');
+                                                                                      if (activePlayers[2]) {
+                                                                                      p3Corner.classList.remove('hidden');
+                                                                                      const p3 = activePlayers[2];
+                                                                                      document.getElementById('p3-hud-img').src = p3.photo;
+                                                                                      document.getElementById('p3-hud-name').textContent = p3.name;
+                                                                                      document.getElementById('p3-hud-pos').textContent = `Petak ${p3.pos}/100`;
+                                                                                      } else {
+                                                                                      p3Corner.classList.add('hidden');
+                                                                                      }
+                                                                                      // Highlight sudut giliran aktif
+                                                                                      const activePlayer = activePlayers[currentTurn] || activePlayers[0];
+                                                                                      const turnBadge = document.getElementById('turn-badge');
+                                                                                      if (turnBadge) turnBadge.textContent = activePlayer.name;
+                                                                                      [0, 1, 2].forEach(idx => {
+                                                                                      const corner = document.getElementById(`corner-p${idx + 1}`);
+                                                                                      const diceBtn = document.getElementById(`p${idx + 1}-dice-btn`);
+                                                                                      const tokenEl = document.getElementById(`token-p${idx}`);
+                                                                                      const isCurrent = idx === currentTurn;
+                                                                                      if (corner) {
+                                                                                      corner.style.opacity = isCurrent ? '1' : '0.68';
+                                                                                      corner.style.transform = isCurrent ? 'scale(1.03)' : 'scale(0.97)';
+                                                                                      }
+                                                                                      if (diceBtn) {
+                                                                                      diceBtn.disabled = !isCurrent || isAnimating || gameEnded;
+                                                                                      if (isCurrent) diceBtn.textContent = DICE_FACES[lastDiceValue - 1] || '🎲';
+                                                                                      }
+                                                                                      if (tokenEl) {
+                                                                                      tokenEl.classList.toggle('active-turn', isCurrent);
+                                                                                      }
+                                                                                      });
+                                                                                      // Posisikan pion di papan dengan sedikit offset jika berada di petak sama
+                                                                                      const offsets = [
+                                                                                      { dx: -1.4, dy: -1.4 },
+                                                                                      { dx: 1.4, dy: 1.4 },
+                                                                                      { dx: 1.4, dy: -1.4 }
+                                                                                      ];
+                                                                                      activePlayers.forEach((p, idx) => {
+                                                                                      const tokenEl = document.getElementById(`token-p${idx}`);
+                                                                                      if (!tokenEl) return;
+                                                                                      const coord = getCellCoordinates(p.pos);
+                                                                                      const off = offsets[idx] || { dx: 0, dy: 0 };
+                                                                                      tokenEl.style.left = `calc(${coord.xPercent + off.dx}% - 4.4%)`;
+                                                                                      tokenEl.style.top = `calc(${coord.yPercent + off.dy}% - 4.4%)`;
+                                                                                      });
+                                                                                      }
+                                                                                      // =====================================================================
+                                                                                      // LOGIKA LEMPAR DADU, PERGERAKAN STEP-BY-STEP & EVENT EKSTREM
+                                                                                      // =====================================================================
+                                                                                      const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+                                                                                      window.handleRollDice = async function () {
+                                                                                      if (isAnimating || gameEnded || activePlayers.length === 0) return;
+                                                                                      const player = activePlayers[currentTurn];
+                                                                                      if (player.isBot) return;
+                                                                                      // Jika mode online, cek apakah giliran kursi pemain ini (atau izinkan jika seat sesuai)
+                                                                                      if (playMode === 'online' && currentTurn !== localSeatIndex && localSeatIndex < activePlayers.length) {
+                                                                                      showBanner(`⏳ Tunggu giliran ${player.name}!`, 'info');
+                                                                                      return;
+                                                                                      }
+                                                                                      await executeTurnForPlayer(currentTurn);
+                                                                                      };
+                                                                                      async function executeTurnForPlayer(playerIdx) {
+                                                                                      isAnimating = true;
+                                                                                      const player = activePlayers[playerIdx];
+                                                                                      const diceBtn = document.getElementById(`p${playerIdx + 1}-dice-btn`);
+                                                                                      const logEl = document.getElementById('battle-log');
+                                                                                      playSoundEffect('dice');
+                                                                                      if (diceBtn) diceBtn.classList.add('dice-rolling');
+                                                                                      // Animasi acak angka dadu
+                                                                                      for (let i = 0; i < 6; i++) {
+                                                                                      const tempFace = Math.floor(Math.random() * 6);
+                                                                                      if (diceBtn) diceBtn.textContent = DICE_FACES[tempFace];
+                                                                                      await sleep(65);
+                                                                                      }
+                                                                                      const rolled = Math.floor(Math.random() * 6) + 1;
+                                                                                      lastDiceValue = rolled;
+                                                                                      if (diceBtn) {
+                                                                                      diceBtn.classList.remove('dice-rolling');
+                                                                                      diceBtn.textContent = DICE_FACES[rolled - 1];
+                                                                                      }
+                                                                                      lastLogText = `🎲 ${player.name} melempar dadu: ${rolled}!`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      // Gerak maju langkah demi langkah (dengan aturan pantulan di petak 100)
+                                                                                      let dir = 1;
+                                                                                      for (let step = 0; step < rolled; step++) {
+                                                                                      if (player.pos + dir > 100) {
+                                                                                      dir = -1;
+                                                                                      }
+                                                                                      player.pos += dir;
+                                                                                      playSoundEffect('step');
+                                                                                      updateHudAndTokens();
+                                                                                      await sleep(170);
+                                                                                      }
+                                                                                      let extraTurn = rolled === 6;
+                                                                                      // Cek Tangga Roket
+                                                                                      if (LADDERS[player.pos]) {
+                                                                                      const dest = LADDERS[player.pos];
+                                                                                      playSoundEffect('ladder');
+                                                                                      showBanner(`🚀 TANGGA ROKET! ${player.name} melesat dari ${player.pos} ke ${dest}!`, 'ladder');
+                                                                                      lastLogText = `🚀 ${player.name} naik Tangga Roket (${player.pos} ➔ ${dest})!`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      await sleep(320);
+                                                                                      player.pos = dest;
+                                                                                      updateHudAndTokens();
+                                                                                      }
+                                                                                      // Cek Ular Naga
+                                                                                      else if (SNAKES[player.pos]) {
+                                                                                      const dest = SNAKES[player.pos];
+                                                                                      playSoundEffect('snake');
+                                                                                      triggerExtremeShake();
+                                                                                      showBanner(`🐍 ULAR NAGA! ${player.name} meluncur jatuh dari ${player.pos} ke ${dest}!`, 'danger');
+                                                                                      lastLogText = `🐍 ${player.name} digigit Ular Naga (${player.pos} ➔ ${dest})!`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      await sleep(350);
+                                                                                      player.pos = dest;
+                                                                                      updateHudAndTokens();
+                                                                                      }
+                                                                                      // Cek Ranjau Bom
+                                                                                      else if (BOMBS.has(player.pos)) {
+                                                                                      const penalty = Math.floor(Math.random() * 7) + 6; // Mundur 6 - 12
+                                                                                      const dest = Math.max(1, player.pos - penalty);
+                                                                                      playSoundEffect('bomb');
+                                                                                      triggerExtremeShake();
+                                                                                      showBanner(`💣 RANJAU BOM! ${player.name} terpental mundur ${penalty} langkah ke ${dest}!`, 'danger');
+                                                                                      lastLogText = `💣 ${player.name} kena Bom! Mundur ${penalty} petak ke ${dest}.`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      await sleep(350);
+                                                                                      player.pos = dest;
+                                                                                      updateHudAndTokens();
+                                                                                      }
+                                                                                      // Cek Petak Misteri Ekstrem
+                                                                                      else if (MYSTERY.has(player.pos)) {
+                                                                                      const eventType = Math.floor(Math.random() * 3);
+                                                                                      if (eventType === 0 && activePlayers.length > 1) {
+                                                                                      // Tukar posisi dengan lawan acak
+                                                                                      const others = activePlayers.filter((_, idx) => idx !== playerIdx);
+                                                                                      const target = others[Math.floor(Math.random() * others.length)];
+                                                                                      const tempPos = player.pos;
+                                                                                      player.pos = target.pos;
+                                                                                      target.pos = tempPos;
+                                                                                      playSoundEffect('ladder');
+                                                                                      triggerExtremeShake();
+                                                                                      showBanner(`⚡ TUKAR POSISI! ${player.name} bertukar petak dengan ${target.name}!`, 'mystery');
+                                                                                      lastLogText = `⚡ Petak Misteri: ${player.name} bertukar posisi dengan ${target.name}!`;
+                                                                                      } else if (eventType === 1) {
+                                                                                      // Nitro Boost +7 langkah
+                                                                                      player.pos = Math.min(99, player.pos + 7);
+                                                                                      playSoundEffect('ladder');
+                                                                                      showBanner(`⚡ NITRO BOOST! ${player.name} melaju +7 petak ke ${player.pos}!`, 'mystery');
+                                                                                      lastLogText = `⚡ Nitro Boost! ${player.name} maju cepat ke petak ${player.pos}.`;
+                                                                                      } else {
+                                                                                      // Bonus Dadu Ekstra
+                                                                                      extraTurn = true;
+                                                                                      playSoundEffect('ladder');
+                                                                                      showBanner(`⚡ DADU EKSTRA! ${player.name} mendapat kesempatan lempar lagi!`, 'mystery');
+                                                                                      lastLogText = `⚡ Petak Misteri: ${player.name} dapat lemparan dadu tambahan!`;
+                                                                                      }
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      await sleep(320);
+                                                                                      updateHudAndTokens();
+                                                                                      }
+                                                                                      // Cek Kemenangan Petak 100
+                                                                                      if (player.pos >= 100) {
+                                                                                      player.pos = 100;
+                                                                                      gameEnded = true;
+                                                                                      isAnimating = false;
+                                                                                      updateHudAndTokens();
+                                                                                      playSoundEffect('win');
+                                                                                      lastLogText = `🏆 ${player.name} MENCAPAI PETAK 100 DAN MENANG!`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      openWinnerModal(player);
+                                                                                      if (playMode === 'online') pushRoomStateToCloud(true);
+                                                                                      return;
+                                                                                      }
+                                                                                      // Pindah giliran (kecuali dapat 6 atau dadu ekstra)
+                                                                                      if (!extraTurn) {
+                                                                                      currentTurn = (currentTurn + 1) % activePlayers.length;
+                                                                                      } else {
+                                                                                      lastLogText = `🎲 Angka 6 / Bonus! Giliran ${player.name} melempar dadu lagi!`;
+                                                                                      if (logEl) logEl.textContent = lastLogText;
+                                                                                      }
+                                                                                      isAnimating = false;
+                                                                                      updateHudAndTokens();
+                                                                                      if (playMode === 'online') {
+                                                                                      await pushRoomStateToCloud(true);
+                                                                                      }
+                                                                                      // Jalankan giliran Bot secara otomatis jika pemain berikutnya adalah Bot
+                                                                                      const nextPlayer = activePlayers[currentTurn];
+                                                                                      if (!gameEnded && nextPlayer && nextPlayer.isBot) {
+                                                                                      await sleep(650);
+                                                                                      await executeTurnForPlayer(currentTurn);
+                                                                                      }
+                                                                                      }
+                                                                                      function openWinnerModal(winner) {
+                                                                                      document.getElementById('winner-img').src = winner.photo;
+                                                                                      document.getElementById('winner-name').textContent = winner.name;
+                                                                                      document.getElementById('winner-modal').classList.remove('hidden');
+                                                                                      }
+                                                                                      window.restartSamePlayers = function () {
+                                                                                      document.getElementById('winner-modal').classList.add('hidden');
+                                                                                      startGame();
+                                                                                      };
+                                                                                      window.backToSetupFromWinner = function () {
+                                                                                      document.getElementById('winner-modal').classList.add('hidden');
+                                                                                      confirmBackToSetup();
+                                                                                      };
+                                                                                      window.enterSetupFromWelcome = function () {
+                                                                                      const welcomeEl = document.getElementById('welcome-screen');
+                                                                                      const setupEl = document.getElementById('setup-screen');
+                                                                                      if (welcomeEl) welcomeEl.classList.add('hidden');
+                                                                                      if (setupEl) {
+                                                                                      setupEl.classList.remove('hidden');
+                                                                                      setupEl.classList.add('flex');
+                                                                                      }
+                                                                                      };
+                                                                                      window.changeWelcomeMedia = function (event) {
+                                                                                      const file = event.target.files && event.target.files[0];
+                                                                                      if (!file) return;
+                                                                                      const objectUrl = URL.createObjectURL(file);
+                                                                                      const container = document.getElementById('welcome-screen');
+                                                                                      const existing = document.getElementById('welcome-bg-video');
+                                                                                      if (!container) return;
+                                                                                      if (file.type.startsWith('video/')) {
+                                                                                      if (existing && existing.tagName === 'VIDEO') {
+                                                                                      existing.src = objectUrl;
+                                                                                      existing.play().catch(() => {});
+                                                                                      } else {
+                                                                                      const vid = document.createElement('video');
+                                                                                      vid.id = 'welcome-bg-video';
+                                                                                      vid.src = objectUrl;
+                                                                                      vid.autoplay = true;
+                                                                                      vid.loop = true;
+                                                                                      vid.muted = true;
+                                                                                      vid.playsInline = true;
+                                                                                      vid.className = 'fixed inset-0 w-full h-full object-cover object-center pointer-events-none';
+                                                                                      if (existing) existing.replaceWith(vid);
+                                                                                      else container.prepend(vid);
+                                                                                      }
+                                                                                      } else {
+                                                                                      const img = document.createElement('img');
+                                                                                      img.id = 'welcome-bg-video';
+                                                                                      img.src = objectUrl;
+                                                                                      img.alt = 'Frame Awal';
+                                                                                      img.className = 'fixed inset-0 w-full h-full object-cover object-top pointer-events-none';
+                                                                                      if (existing) existing.replaceWith(img);
+                                                                                      else container.prepend(img);
+                                                                                      }
+                                                                                      showBanner('🎬 Video/foto frame awal berhasil diganti!', 'info');
+                                                                                      event.target.value = '';
+                                                                                      };
+                                                                                      window.confirmBackToSetup = function () {
+                                                                                      isAnimating = false;
+                                                                                      document.getElementById('game-screen').classList.add('hidden');
+                                                                                      document.getElementById('game-screen').classList.remove('flex');
+                                                                                      const setupEl = document.getElementById('setup-screen');
+                                                                                      setupEl.classList.remove('hidden');
+                                                                                      setupEl.classList.add('flex');
+                                                                                      };
+                                                                                      // =====================================================================
+                                                                                      // FITUR CARI MUSIK ONLINE + BACKGROUND FOTO ALBUM LAGU DIPUTAR
+                                                                                      // =====================================================================
+                                                                                      const ONLINE_MUSIC_ENDPOINTS = [
+                                                                                      'https://saavn.dev/api/search/songs',
+                                                                                      'https://jiosaavn-api-privatecvc2.vercel.app/search/songs'
+                                                                                      ];
+                                                                                      let gameMusicTracks = [];
+                                                                                      let currentGameTrackIdx = -1;
+                                                                                      window.openMusicModal = function () {
+                                                                                      document.getElementById('music-finder-modal').classList.remove('hidden');
+                                                                                      if (gameMusicTracks.length === 0) {
+                                                                                      loadOnlineMusicCatalog('JKT48');
+                                                                                      }
+                                                                                      };
+                                                                                      window.closeMusicModal = function () {
+                                                                                      document.getElementById('music-finder-modal').classList.add('hidden');
+                                                                                      };
+                                                                                      async function fetchOnlineMusicFromServers(query) {
+                                                                                      const resultsList = [];
+                                                                                      for (const base of ONLINE_MUSIC_ENDPOINTS) {
+                                                                                      try {
+                                                                                      const controller = new AbortController();
+                                                                                      const timer = setTimeout(() => controller.abort(), 5000);
+                                                                                      const res = await fetch(`${base}?query=${encodeURIComponent(query)}&limit=20`, { signal: controller.signal });
+                                                                                      clearTimeout(timer);
+                                                                                      if (!res.ok) continue;
+                                                                                      const json = await res.json();
+                                                                                      const rawItems = (json.data && json.data.results) || json.results || [];
+                                                                                      for (const item of rawItems) {
+                                                                                      const dl = item.downloadUrl || [];
+                                                                                      const audioUrl = Array.isArray(dl) && dl.length > 0 ? (dl[dl.length - 1].url || dl[dl.length - 1].link) : '';
+                                                                                      if (!audioUrl) continue;
+                                                                                      const imgs = item.image || [];
+                                                                                      const rawCover = Array.isArray(imgs) && imgs.length > 0 ? (imgs[imgs.length - 1].url || imgs[imgs.length - 1].link) : '';
+                                                                                      const hiCover = rawCover ? rawCover.replace('150x150', '500x500').replace('50x50', '500x500') : 'https://cdn.imagetourls.com/uploads/tyImg/FIGDa3dD.jpg';
+                                                                                      const artist = ((item.artists && item.artists.primary && item.artists.primary.map(a => a.name).join(', ')) || item.primaryArtists || 'Musik Online').replace(/&amp;/g, '&');
+                                                                                      resultsList.push({
+                                                                                      title: (item.name || item.title || query).replace(/&quot;/g, '"').replace(/&amp;/g, '&'),
+                                                                                      artist,
+                                                                                      cover: hiCover,
+                                                                                      url: audioUrl
+                                                                                      });
+                                                                                      }
+                                                                                      if (resultsList.length > 0) return resultsList;
+                                                                                      } catch (e) {}
+                                                                                      }
+                                                                                      try {
+                                                                                      const itunesRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=20`);
+                                                                                      if (itunesRes.ok) {
+                                                                                      const itunesJson = await itunesRes.json();
+                                                                                      (itunesJson.results || []).forEach(item => {
+                                                                                      if (!item.previewUrl) return;
+                                                                                      const cover = (item.artworkUrl100 || '').replace('100x100bb', '600x600bb') || 'https://cdn.imagetourls.com/uploads/tyImg/FIGDa3dD.jpg';
+                                                                                      resultsList.push({
+                                                                                      title: item.trackName || query,
+                                                                                      artist: item.artistName || 'Musik Online',
+                                                                                      cover,
+                                                                                      url: item.previewUrl
+                                                                                      });
+                                                                                      });
+                                                                                      }
+                                                                                      } catch (e) {}
+                                                                                      return resultsList;
+                                                                                      }
+                                                                                      async function loadOnlineMusicCatalog(keyword = 'JKT48') {
+                                                                                      const box = document.getElementById('music-track-results');
+                                                                                      const q = (keyword || '').trim() || 'JKT48';
+                                                                                      if (box) {
+                                                                                      box.innerHTML = `<p class="text-xs text-cyan-200 text-center py-6">
+                                                                                      <i class="fa-solid fa-spinner fa-spin mr-1">
+                                                                                      </i>Mencari lagu "${q}"...</p>`;
+                                                                                      }
+                                                                                      gameMusicTracks = await fetchOnlineMusicFromServers(q);
+                                                                                      renderGameMusicTracks();
+                                                                                      }
+                                                                                      window.handleSearchMusicSubmit = function (e) {
+                                                                                      e.preventDefault();
+                                                                                      const kw = (document.getElementById('music-search-input')?.value || '').trim();
+                                                                                      loadOnlineMusicCatalog(kw || 'JKT48');
+                                                                                      };
+                                                                                      function renderGameMusicTracks() {
+                                                                                      const box = document.getElementById('music-track-results');
+                                                                                      if (!box) return;
+                                                                                      if (gameMusicTracks.length === 0) {
+                                                                                      box.innerHTML = `<p class="text-xs text-white/60 text-center py-6">Lagu tidak ditemukan. Coba judul lain!</p>`;
+                                                                                      return;
+                                                                                      }
+                                                                                      box.innerHTML = gameMusicTracks.map((t, idx) => {
+                                                                                      const active = idx === currentGameTrackIdx;
+                                                                                      return `
+                                                                                      <button type="button" onclick="playGameTrackAt(${idx})" class="w-full p-2 rounded-2xl border text-left transition flex items-center gap-2.5 ${active ? 'bg-rose-600/35 border-rose-400' : 'bg-white/5 hover:bg-white/10 border-white/10'}">
+                                                                                        <img src="${t.cover}" onerror="this.onerror=null; this.src='https://cdn.imagetourls.com/uploads/tyImg/FIGDa3dD.jpg';" alt="${t.title}" class="w-10 h-10 rounded-xl object-cover shrink-0 bg-zinc-900 border border-white/15">
+                                                                                        <div class="min-w-0 flex-1">
+                                                                                          <p class="text-xs font-extrabold text-white truncate">${t.title}</p>
+                                                                                            <p class="text-[10px] text-white/70 truncate">${t.artist}</p>
+                                                                                            </div>
+                                                                                            <span class="px-2.5 py-1 rounded-lg ${active ? 'bg-white text-rose-600' : 'bg-rose-600/80 text-white'} text-[10px] font-black shrink-0">
+                                                                                              ${active ? 'DIPUTAR' : 'PUTAR'}
+                                                                                            </span>
+                                                                                          </button>
+                                                                                          `;
+                                                                                          }).join('');
+                                                                                          }
+                                                                                          window.playGameTrackAt = function (idx) {
+                                                                                          const track = gameMusicTracks[idx];
+                                                                                          const audio = document.getElementById('game-bg-audio');
+                                                                                          if (!track || !audio) return;
+                                                                                          currentGameTrackIdx = idx;
+                                                                                          document.getElementById('music-now-title').textContent = track.title;
+                                                                                          document.getElementById('music-now-artist').textContent = track.artist;
+                                                                                          document.getElementById('music-now-cover').src = track.cover;
+                                                                                          const layer = document.getElementById('album-bg-layer');
+                                                                                          const img = document.getElementById('album-bg-img');
+                                                                                          if (layer && img) {
+                                                                                          img.src = track.cover;
+                                                                                          layer.classList.remove('hidden');
+                                                                                          }
+                                                                                          audio.src = track.url;
+                                                                                          audio.play().then(() => {
+                                                                                          document.getElementById('music-play-icon').className = 'fa-solid fa-pause';
+                                                                                          }).catch(() => {});
+                                                                                          renderGameMusicTracks();
+                                                                                          };
+                                                                                          window.toggleGameMusicPlay = function () {
+                                                                                          const audio = document.getElementById('game-bg-audio');
+                                                                                          const icon = document.getElementById('music-play-icon');
+                                                                                          if (!audio) return;
+                                                                                          if (!audio.src) {
+                                                                                          if (gameMusicTracks.length > 0) playGameTrackAt(0);
+                                                                                          return;
+                                                                                          }
+                                                                                          if (audio.paused) {
+                                                                                          audio.play().catch(() => {});
+                                                                                          if (icon) icon.className = 'fa-solid fa-pause';
+                                                                                          } else {
+                                                                                          audio.pause();
+                                                                                          if (icon) icon.className = 'fa-solid fa-play';
+                                                                                          }
+                                                                                          };
+                                                                                          window.playNextGameTrack = function () {
+                                                                                          if (gameMusicTracks.length === 0) return;
+                                                                                          const next = (currentGameTrackIdx + 1) % gameMusicTracks.length;
+                                                                                          playGameTrackAt(next);
+                                                                                          };
+                                                                                          // =====================================================================
+                                                                                          // INISIALISASI AWAL HALAMAN
+                                                                                          // =====================================================================
+                                                                                          window.addEventListener('DOMContentLoaded', async () => {
+                                                                                          setPlayerCount(1);
+                                                                                          await initOnlineBackend();
+                                                                                          const params = new URLSearchParams(window.location.search);
+                                                                                          const roomParam = (params.get('room') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                                                                                          if (roomParam) {
+                                                                                          currentRoomCode = roomParam;
+                                                                                          localSeatIndex = 1;
+                                                                                          document.getElementById('join-room-input').value = roomParam;
+                                                                                          document.getElementById('online-seat-info').textContent = 'Peran kamu: Tamu Mabar (Pemain 2)';
+                                                                                          setPlayMode('online');
+                                                                                          }
+                                                                                          });
+                                                                                        </script>
+                                                                                      </body>
+                                                                                    </html>
